@@ -1,18 +1,22 @@
 import './style.css'
 import Lixeira from '../../assets/lixeira.png'
+import api from '../../services/api'
+import { useEffect, useState } from 'react'
 
 function Home() {
-  const usuarios = [{
-    id: 'ahahga',
-    nome: 'Guilherme',
-    idade: 17,
-    email: 'guilherme@email.com'
-  }, {
-    id: 'kdha3l',
-    nome: 'Nakamura',
-    idade: 29,
-    email: 'nakamura@email.com'
-  }]
+  const [usuarios, setUsuarios] = useState([])
+  //let usuarios = []
+
+  async function getUsuarios() {
+    const usuariosDaApi = await api.get('/cadastro')
+    //usuarios = usuariosDaApi.get('/cadastro')
+    setUsuarios(usuariosDaApi.data)
+    console.log(usuarios)
+  }
+
+  useEffect(() =>{
+    getUsuarios()
+  },[])
 
   return (
     <div className='container'>
